@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Scroll-triggered converge & center split-fill animations (GPU-only) */
+.reveal-node {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 440ms ease-out;
+}
+
+.reveal-left {
+  transform: translate3d(-24px, 0, 0);
+}
+
+.reveal-right {
+  transform: translate3d(24px, 0, 0);
+}
+
+.reveal-center {
+  transform: translate3d(0, 14px, 0) scale(0.985);
+}
+
+.reveal-node[data-revealed='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Dual-edge split-fill line / bar meeting at center */
+.split-fill-half {
+  transform: scaleX(0);
+  will-change: transform;
+  transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.split-fill-half-left {
+  transform-origin: left center;
+}
+
+.split-fill-half-right {
+  transform-origin: right center;
+}
+
+[data-revealed='true'] .split-fill-half {
+  transform: scaleX(1);
+}
+
+/* Split left/right content inside a single info row */
+.reveal-split-left,
+.reveal-split-right {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 420ms ease-out;
+}
+
+.reveal-split-left {
+  transform: translate3d(-18px, 0, 0);
+}
+
+.reveal-split-right {
+  transform: translate3d(18px, 0, 0);
+}
+
+[data-revealed='true'] .reveal-split-left,
+[data-revealed='true'] .reveal-split-right {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-force-motion='true']) .reveal-node,
+  html:not([data-force-motion='true']) .reveal-split-left,
+  html:not([data-force-motion='true']) .reveal-split-right,
+  html:not([data-force-motion='true']) .split-fill-half {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
