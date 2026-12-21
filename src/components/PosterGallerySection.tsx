@@ -78,12 +78,12 @@ export function PosterGallerySection() {
               onClick={() => setSelectedIndex(idx)}
               className="group relative w-full h-full bg-white rounded-2xl border border-blue-100 overflow-hidden shadow-xs hover:shadow-xl hover:border-[#0A4DA2] transition-all text-left cursor-pointer flex flex-col"
             >
-              <div className="relative aspect-[3/4] w-full overflow-hidden bg-blue-50">
+              <div className="relative aspect-[3/4] w-full overflow-hidden bg-blue-50/70">
                 <img
                   src={poster.imageUrl}
                   alt={poster.title}
                   loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                 />
                 <div className="absolute inset-0 bg-[#072B5E]/0 group-hover:bg-[#072B5E]/25 transition-colors flex items-center justify-center">
                   <span className="opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-[#0A4DA2] text-xs font-bold shadow-md">

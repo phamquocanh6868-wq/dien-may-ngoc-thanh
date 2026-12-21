@@ -38,19 +38,19 @@ const CATEGORY_ICONS: Record<CategoryId, typeof Tv> = {
 
 const COMPARE_PRESETS = [
   {
-    title: 'So sánh 3 Máy giặt & Giặt sấy',
-    subtitle: 'Lồng ngang Samsung • Lồng đứng Toshiba • Giặt sấy 2in1',
-    href: '/so-sanh?ids=mg-cua-truoc,mg-cua-tren,mg-giat-say-2in1',
+    title: 'So sánh 3 Điều hòa Hè 30% OFF',
+    subtitle: 'Midea 9.000 • Daikin FTKB 2025 • Panasonic 12.000',
+    href: '/so-sanh?ids=dh-midea-10crn8,dh-daikin-ftkb25,dh-panasonic-ru12akh',
   },
   {
-    title: 'So sánh 3 Máy lọc nước RO',
-    subtitle: 'Mutosi 11 lõi • Daikiosan để bàn • Lắp âm tủ gọn bếp',
-    href: '/so-sanh?ids=mln-mutosi-11,mln-daikiosan-de-ban,mln-am-tu-de-gam',
+    title: 'So sánh 3 Máy giặt bán chạy',
+    subtitle: 'Hisense 9kg cửa trên • Toshiba 9.5kg • Giặt sấy 2in1',
+    href: '/so-sanh?ids=mg-hisense-9kg,mg-toshiba-95kg,mg-giat-say-2in1',
   },
   {
-    title: 'So sánh 3 mẫu Tivi 4K 55"',
-    subtitle: 'Samsung • LG ThinQ • Sony Google TV',
-    href: '/so-sanh?ids=tv-samsung-55,tv-lg-55,tv-sony-55',
+    title: 'So sánh 3 Máy làm mát Daikiosan',
+    subtitle: 'DM104 (45L) • DM208 (80L) • DM205 (90L)',
+    href: '/so-sanh?ids=gd-daikiosan-dm104,gd-daikiosan-dm208,gd-daikiosan-dm205',
   },
 ];
 
@@ -62,9 +62,19 @@ export default function HomePage() {
   const countByCategory = (catId: CategoryId) =>
     products.filter((p) => p.active && p.category === catId).length;
 
+  const featuredProducts = [...products]
+    .filter((p) => p.active && p.featured)
+    .sort((a, b) => {
+      const aConfirmed = a.salePrice && !a.isReferencePrice ? 0 : 1;
+      const bConfirmed = b.salePrice && !b.isReferencePrice ? 0 : 1;
+      if (aConfirmed !== bConfirmed) return aConfirmed - bConfirmed;
+      return a.sortOrder - b.sortOrder;
+    })
+    .slice(0, 12);
+
   const displayedProducts =
     quickCategory === 'all'
-      ? products.filter((p) => p.active && p.featured).slice(0, 8)
+      ? featuredProducts
       : products.filter((p) => p.active && p.category === quickCategory);
 
   return (

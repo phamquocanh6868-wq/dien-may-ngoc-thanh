@@ -3,6 +3,7 @@ import {
   fetchLiveCatalog,
   mapProductsFromRows,
   mapStoreInfoFromRows,
+  mergeSheetWithFallback,
   parseGvizResponse,
   resolveImageUrl,
 } from '@/services/sheetSync';
@@ -61,5 +62,29 @@ describe('sheetSync', () => {
     expect(bundle.source).toBe('fallback');
     expect(bundle.products.length).toBeGreaterThanOrEqual(10);
     expect(bundle.storeInfo.hotlinePrimary).toBe('0912 894 260');
+  });
+
+  it('recovers household_size when Google Sheets auto-converts 4-5 or 2-3 to a Date literal', () => {
+    const raw = `google.visualization.Query.setResponse({"status":"ok","table":{"cols":[{"label":"id"},{"label":"name"},{"label":"category"},{"label":"household_size"}],"rows":[{"c":[{"v":"mln-mutosi-11"},{"v":"Máy lọc nước Mutosi 11 lõi"},{"v":"may-loc-nuoc"},{"v":"Date(2026,4,4)"}]},{"c":[{"v":"mln-mini"},{"v":"Máy mini"},{"v":"may-loc-nuoc"},{"v":"Date(2026,2,2)"}]}]}});`;
+
+    const products = mapProductsFromRows(parseGvizResponse(raw));
+    expect(products[0].householdSize).toBe('4-5');
+    expect(products[1].householdSize).toBe('2-3');
+  });
+
+  it('merges missing fallback items without re-enabling items marked inactive in Sheet', () => {
+    const rawRows = [
+      { id: 'item-1', active: 'TRUE' },
+      { id: 'item-disabled', active: 'FALSE' },
+    ];
+    const sheetItems = [{ id: 'item-1', sortOrder: 1, active: true }];
+    const fallbackItems = [
+      { id: 'item-1', sortOrder: 1, active: true },
+      { id: 'item-disabled', sortOrder: 2, active: true },
+      { id: 'item-new', sortOrder: 3, active: true },
+    ];
+
+    const merged = mergeSheetWithFallback(sheetItems, rawRows, fallbackItems);
+    expect(merged.map((i) => i.id)).toEqual(['item-1', 'item-new']);
   });
 });

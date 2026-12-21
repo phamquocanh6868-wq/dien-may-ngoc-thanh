@@ -116,6 +116,30 @@ const DEFAULT_SPECS_BY_CATEGORY: Record<
   },
 };
 
+const VALID_HOUSEHOLD_SIZES = new Set<HouseholdSize>(['2-3', '4-5', '6+']);
+
+function toHouseholdSize(
+  val: unknown,
+  fallback?: HouseholdSize,
+): HouseholdSize | undefined {
+  const s = toStringValue(val);
+  if (VALID_HOUSEHOLD_SIZES.has(s as HouseholdSize)) {
+    return s as HouseholdSize;
+  }
+  const dateMatch = s.match(/^Date\(\d+,(\d+),(\d+)\)$/i);
+  if (dateMatch) {
+    const a = Number(dateMatch[1]) + 1;
+    const b = Number(dateMatch[2]);
+    const pair = `${Math.min(a, b)}-${Math.max(a, b)}`;
+    if (pair === '2-3' || pair === '4-5') {
+      return pair;
+    }
+    if (a === 5 && b === 4) return '4-5';
+    if (a === 3 && b === 2) return '2-3';
+  }
+  return fallback;
+}
+
 export function resolveImageUrl(rawUrl: string): string {
   const trimmed = rawUrl.trim();
   if (!trimmed) return '/images/storefront.jpg';
@@ -267,7 +291,10 @@ export function mapProductsFromRows(rows: SheetRow[]): Product[] {
         fallbackItem?.clearanceCm.back ??
         catDefaults.clearanceCm.back;
 
-      const householdVal = toStringValue(row.household_size) || fallbackItem?.householdSize;
+      const householdVal = toHouseholdSize(
+        row.household_size,
+        fallbackItem?.householdSize,
+      );
       const washerTypeVal = toStringValue(row.washer_type) || fallbackItem?.washerType;
       const purifierInstallVal =
         toStringValue(row.purifier_install_type) || fallbackItem?.purifierInstallType;
@@ -332,6 +359,21 @@ export function mapProductsFromRows(rows: SheetRow[]): Product[] {
     })
     .filter((item): item is Product => item !== null)
     .sort((a, b) => a.sortOrder - b.sortOrder);
+}
+
+export function mergeSheetWithFallback<
+  T extends { id: string; sortOrder: number; active: boolean },
+>(sheetItems: T[], rawRows: SheetRow[], fallbackItems: T[]): T[] {
+  const presentInSheet = new Set(
+    rawRows.map((row) => toStringValue(row.id)).filter(Boolean),
+  );
+  const missingItems = fallbackItems.filter(
+    (item) => item.active && !presentInSheet.has(item.id),
+  );
+  if (missingItems.length === 0) return sheetItems;
+  return [...missingItems, ...sheetItems].sort(
+    (a, b) => a.sortOrder - b.sortOrder,
+  );
 }
 
 export function mapBannersFromRows(rows: SheetRow[]): HeroBanner[] {
@@ -495,19 +537,33 @@ export async function fetchLiveCatalog(options?: {
       ),
     ]);
 
-    const products = mapProductsFromRows(productRows);
-    const banners = mapBannersFromRows(bannerRows);
-    const posters = mapPostersFromRows(posterRows);
+    const sheetProducts = mapProductsFromRows(productRows);
+    const sheetBanners = mapBannersFromRows(bannerRows);
+    const sheetPosters = mapPostersFromRows(posterRows);
     const storeInfo = mapStoreInfoFromRows(storeRows);
 
-    if (products.length === 0) {
+    if (sheetProducts.length === 0) {
       throw new Error('Sheet trả về danh sách sản phẩm trống');
     }
 
+    const products = mergeSheetWithFallback(
+      sheetProducts,
+      productRows,
+      FALLBACK_CATALOG.products,
+    );
+    const banners =
+      sheetBanners.length > 0
+        ? mergeSheetWithFallback(sheetBanners, bannerRows, FALLBACK_CATALOG.banners)
+        : FALLBACK_CATALOG.banners;
+    const posters =
+      sheetPosters.length > 0
+        ? mergeSheetWithFallback(sheetPosters, posterRows, FALLBACK_CATALOG.posters)
+        : FALLBACK_CATALOG.posters;
+
     const liveBundle: CatalogBundle = {
       products,
-      banners: banners.length > 0 ? banners : FALLBACK_CATALOG.banners,
-      posters: posters.length > 0 ? posters : FALLBACK_CATALOG.posters,
+      banners,
+      posters,
       storeInfo,
       source: 'google-sheet',
       syncedAt: new Date().toISOString(),

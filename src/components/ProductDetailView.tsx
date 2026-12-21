@@ -224,12 +224,15 @@ export function ProductDetailView({ productId }: { productId: string }) {
               </div>
             ) : (
               <div className="p-4 rounded-2xl bg-blue-50/70 border border-blue-200">
-                <div className="text-base font-extrabold text-[#0A4DA2]">
-                  {product.discountLabel || 'Ưu đãi giá tốt tại cửa hàng'}
+                <div className="text-xs font-bold uppercase text-[#0A4DA2]">
+                  {product.discountLabel || 'Sản phẩm chính hãng'}
+                </div>
+                <div className="text-2xl font-extrabold text-[#0A4DA2] mt-1">
+                  Liên hệ tới cửa hàng
                 </div>
                 <p className="text-xs text-slate-600 mt-1">
-                  Nhắn Zalo hoặc gọi Hotline để nhận báo giá theo model và diện
-                  tích phòng/không gian thực tế.
+                  Nhắn Zalo hoặc gọi Hotline 0912 894 260 để nhận báo giá theo model
+                  và diện tích phòng/không gian thực tế.
                 </p>
               </div>
             )}

@@ -113,12 +113,34 @@ describe('DimensionDiagram, ProductDetailView & ComparePage', () => {
       screen.getAllByText('Sony Google TV 4K Bravia Chính hãng').length,
     ).toBeGreaterThan(0);
 
-    // Dimensions row is visible
+    // Dimensions row & contact-for-price fallback are visible
     expect(screen.getByText('Kích thước (R × C × S)')).toBeInTheDocument();
+    expect(screen.getAllByText('Liên hệ tới cửa hàng').length).toBeGreaterThanOrEqual(2);
 
     // Toggle "Chỉ hiện điểm khác biệt": identical "Loại máy" row should disappear while "Thương hiệu" stays
     fireEvent.click(screen.getByLabelText('Chỉ hiện điểm khác biệt'));
     expect(screen.queryByText('Loại máy')).not.toBeInTheDocument();
     expect(screen.getByText('Thương hiệu')).toBeInTheDocument();
+  });
+
+  it('displays Liên hệ tới cửa hàng on unpriced product detail page and accurate mm dimensions on DM208', async () => {
+    const { unmount } = render(
+      <StoreProvider>
+        <ProductDetailView productId="gm-daikiosan-vip" />
+      </StoreProvider>,
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText('Liên hệ tới cửa hàng')).toBeInTheDocument();
+    });
+    unmount();
+
+    const dm208 = FALLBACK_CATALOG.products.find(
+      (p) => p.id === 'gd-daikiosan-dm208',
+    )!;
+    render(<DimensionDiagram product={dm208} />);
+    fireEvent.click(screen.getByText('Đơn vị mm'));
+    expect(screen.getAllByText('645 mm').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('1315 mm').length).toBeGreaterThan(0);
   });
 });

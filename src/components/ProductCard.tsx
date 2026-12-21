@@ -59,7 +59,6 @@ export function ProductCard({
         <img
           src={product.imageUrl}
           alt={product.name}
-          loading="lazy"
           onError={(e) => {
             e.currentTarget.src = '/images/storefront.jpg';
           }}
@@ -166,11 +165,13 @@ export function ProductCard({
             </div>
           ) : (
             <div className="p-2.5 rounded-xl bg-slate-50 border border-blue-100">
-              <div className="text-sm font-extrabold text-[#0A4DA2]">
-                {product.discountLabel || 'Giá ưu đãi tại cửa hàng'}
+              <div className="text-base font-extrabold text-[#0A4DA2]">
+                Liên hệ tới cửa hàng
               </div>
               <div className="text-[11px] text-slate-500 font-medium mt-0.5">
-                Nhắn Zalo hoặc xem chi tiết thông số kỹ thuật
+                {product.discountLabel
+                  ? `${product.discountLabel} • Nhắn Zalo báo giá tốt`
+                  : 'Nhắn Zalo hoặc gọi Hotline để nhận báo giá tốt'}
               </div>
             </div>
           )}

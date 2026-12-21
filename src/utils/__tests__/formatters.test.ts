@@ -166,4 +166,38 @@ describe('formatters, space-fit & catalogFilter', () => {
       'mg-gia-dinh-lon-13kg',
     ]);
   });
+
+  it('includes newly added promo products with accurate pricing and cooler specs', () => {
+    expect(FALLBACK_CATALOG.products).toHaveLength(46);
+    expect(FALLBACK_CATALOG.posters).toHaveLength(20);
+
+    const dm208 = FALLBACK_CATALOG.products.find(
+      (p) => p.id === 'gd-daikiosan-dm208',
+    );
+    expect(dm208?.salePrice).toBe(6600000);
+    expect(dm208?.dimensionsCm).toEqual({ width: 64.5, height: 131.5, depth: 44 });
+    expect(dm208?.weightKg).toBe(19.5);
+
+    const dm206 = FALLBACK_CATALOG.products.find(
+      (p) => p.id === 'gd-daikiosan-dm206',
+    );
+    expect(dm206?.salePrice).toBe(16300000);
+    expect(dm206?.dimensionsCm).toEqual({ width: 71.5, height: 195, depth: 44.5 });
+
+    const dm101 = FALLBACK_CATALOG.products.find(
+      (p) => p.id === 'gd-daikiosan-dm101',
+    );
+    expect(dm101?.salePrice).toBe(3600000);
+
+    const sunhouse = FALLBACK_CATALOG.products.find(
+      (p) => p.id === 'bep-sunhouse-doi',
+    );
+    expect(sunhouse?.salePrice).toBe(2780000);
+    expect(sunhouse?.listPrice).toBe(5590000);
+
+    const panasonicAc = FALLBACK_CATALOG.products.find(
+      (p) => p.id === 'dh-panasonic-ru12akh',
+    );
+    expect(panasonicAc?.salePrice).toBe(12390000);
+  });
 });

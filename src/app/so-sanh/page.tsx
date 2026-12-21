@@ -91,9 +91,9 @@ function ComparePageContent() {
       render: (p) =>
         p.salePrice
           ? `${formatVnd(p.salePrice)}${p.isReferencePrice ? ' (Tham khảo)' : ''}${p.listPrice ? ` • Niêm yết ${formatVnd(p.listPrice)}` : ''}`
-          : p.discountLabel || 'Báo giá tốt qua Zalo',
+          : 'Liên hệ tới cửa hàng',
       isDifferent: (items) =>
-        new Set(items.map((i) => i.salePrice ?? i.discountLabel ?? '')).size > 1,
+        new Set(items.map((i) => i.salePrice ?? 'contact')).size > 1,
     },
     {
       key: 'household',
