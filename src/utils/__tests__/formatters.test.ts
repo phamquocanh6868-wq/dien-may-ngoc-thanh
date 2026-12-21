@@ -69,7 +69,7 @@ describe('formatters, space-fit & catalogFilter', () => {
     const tv = FALLBACK_CATALOG.products[0];
     const msg = buildProductInquiryText(tv);
     expect(msg).toContain('Samsung Smart Tivi 55 Inch 4K');
-    expect(msg).toContain('8.980.000đ');
+    expect(msg).toContain('7.999.000đ');
   });
 
   it('filters catalog across categories, AC search, and price sorting', () => {

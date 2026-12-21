@@ -69,7 +69,7 @@ describe('DimensionDiagram, ProductDetailView & ComparePage', () => {
     expect(
       screen.getAllByText('Samsung Smart Tivi 55 Inch 4K').length,
     ).toBeGreaterThan(0);
-    expect(screen.getByText('8.980.000đ')).toBeInTheDocument();
+    expect(screen.getByText('7.999.000đ')).toBeInTheDocument();
 
     const compareBtn = screen.getByText('+ Thêm vào so sánh');
     fireEvent.click(compareBtn);
