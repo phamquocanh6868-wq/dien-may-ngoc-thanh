@@ -41,7 +41,7 @@ function shouldRevealImmediately(): boolean {
   return false;
 }
 
-function useRevealOnScroll(threshold = 0.06, rootMargin = '0px 0px -12px 0px') {
+function useRevealOnScroll(threshold = 0.06, rootMargin = '0px 0px -36px 0px') {
   const ref = useRef<HTMLDivElement>(null);
   const [revealed, setRevealed] = useState(false);
 
@@ -111,15 +111,11 @@ export function ScrollReveal({
           className="pointer-events-none absolute top-0 left-3 right-3 h-[2px] flex z-10 overflow-hidden rounded-full"
         >
           <span
-            style={
-              delayMs > 0 ? { transitionDelay: `${delayMs + 80}ms` } : undefined
-            }
+            style={{ transitionDelay: `${delayMs + 140}ms` }}
             className="w-1/2 h-full bg-gradient-to-r from-[#0A4DA2] to-[#38BDF8] split-fill-half split-fill-half-left"
           />
           <span
-            style={
-              delayMs > 0 ? { transitionDelay: `${delayMs + 80}ms` } : undefined
-            }
+            style={{ transitionDelay: `${delayMs + 140}ms` }}
             className="w-1/2 h-full bg-gradient-to-l from-[#0A4DA2] to-[#38BDF8] split-fill-half split-fill-half-right"
           />
         </div>
@@ -142,7 +138,7 @@ export function SplitFillRow({
   delayMs = 0,
   className = '',
 }: SplitFillRowProps) {
-  const { ref, revealed } = useRevealOnScroll(0.08, '0px 0px -10px 0px');
+  const { ref, revealed } = useRevealOnScroll(0.08, '0px 0px -28px 0px');
 
   return (
     <div
@@ -166,17 +162,13 @@ export function SplitFillRow({
 
       <div className="relative flex items-center justify-between gap-2">
         <div
-          style={
-            delayMs > 0 ? { transitionDelay: `${delayMs + 40}ms` } : undefined
-          }
+          style={{ transitionDelay: `${delayMs + 90}ms` }}
           className="reveal-split-left"
         >
           {left}
         </div>
         <div
-          style={
-            delayMs > 0 ? { transitionDelay: `${delayMs + 40}ms` } : undefined
-          }
+          style={{ transitionDelay: `${delayMs + 90}ms` }}
           className="reveal-split-right"
         >
           {right}
