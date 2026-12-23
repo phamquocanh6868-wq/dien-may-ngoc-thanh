@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { FALLBACK_CATALOG } from '@/data/fallbackCatalog';
 import { filterProducts, getAvailableBrands } from '@/utils/catalogFilter';
 import {
+  buildGoogleMapsEmbedUrl,
+  buildGoogleMapsUrl,
   buildProductInquiryText,
   buildTelUrl,
   buildZaloUrl,
@@ -65,6 +67,18 @@ describe('formatters, space-fit & catalogFilter', () => {
     );
     expect(buildTelUrl('0912 894 260')).toBe('tel:0912894260');
     expect(buildZaloUrl('0912 894 260')).toBe('https://zalo.me/0912894260');
+
+    const officialMapsUrl = FALLBACK_CATALOG.storeInfo.mapsQuery;
+    expect(buildGoogleMapsUrl(officialMapsUrl)).toBe(officialMapsUrl);
+    expect(buildGoogleMapsEmbedUrl(officialMapsUrl)).toBe(
+      'https://maps.google.com/maps?cid=3892499658753420306&hl=vi&z=17&ie=UTF8&iwloc=B&output=embed',
+    );
+    expect(
+      buildGoogleMapsUrl('Thôn Hồng Thuận, Xã Giao Hoà, Tỉnh Ninh Bình'),
+    ).toContain('google.com/maps/search/');
+    expect(
+      buildGoogleMapsEmbedUrl('https://www.google.com/maps/@20.2650369,106.4909848,17z'),
+    ).toContain('q=20.2650369,106.4909848');
 
     const tv = FALLBACK_CATALOG.products[0];
     const msg = buildProductInquiryText(tv);

@@ -8,7 +8,7 @@ export const SHEET_CONFIG = {
     posters: 'Posters',
     storeInfo: 'StoreInfo',
   },
-  cacheKey: 'dmnt_sheet_catalog_v6',
+  cacheKey: 'dmnt_sheet_catalog_v7',
   cacheTtlMs: 5 * 60 * 1000,
   requestTimeoutMs: 15000,
 } as const;

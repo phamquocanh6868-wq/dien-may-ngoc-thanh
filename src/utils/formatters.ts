@@ -152,12 +152,38 @@ export function buildZaloUrl(zaloPhone: string): string {
   return `https://zalo.me/${digits}`;
 }
 
+const OFFICIAL_MAPS_PLACE_QUERY =
+  /0x[0-9a-f]+:0x([0-9a-f]+)/i;
+const COORDS_IN_URL_REGEX = /!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/;
+const AT_COORDS_REGEX = /@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/;
+
 export function buildGoogleMapsUrl(query: string): string {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+  const trimmed = query.trim();
+  if (/^https?:\/\/(?:www\.|maps\.)?google\.[^/]+\/maps/i.test(trimmed)) {
+    return trimmed;
+  }
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(trimmed)}`;
 }
 
 export function buildGoogleMapsEmbedUrl(query: string): string {
-  return `https://maps.google.com/maps?q=${encodeURIComponent(query)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+  const trimmed = query.trim();
+  if (/^https?:\/\/(?:www\.|maps\.)?google\.[^/]+\/maps/i.test(trimmed)) {
+    const cidMatch = trimmed.match(OFFICIAL_MAPS_PLACE_QUERY);
+    if (cidMatch?.[1]) {
+      try {
+        const cid = BigInt(`0x${cidMatch[1]}`).toString();
+        return `https://maps.google.com/maps?cid=${cid}&hl=vi&z=17&ie=UTF8&iwloc=B&output=embed`;
+      } catch {
+        // Fallback to coordinates extraction below
+      }
+    }
+    const exactCoords =
+      trimmed.match(COORDS_IN_URL_REGEX) ?? trimmed.match(AT_COORDS_REGEX);
+    if (exactCoords) {
+      return `https://maps.google.com/maps?q=${exactCoords[1]},${exactCoords[2]}&hl=vi&z=17&ie=UTF8&iwloc=&output=embed`;
+    }
+  }
+  return `https://maps.google.com/maps?q=${encodeURIComponent(trimmed)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
 }
 
 export function buildProductInquiryText(

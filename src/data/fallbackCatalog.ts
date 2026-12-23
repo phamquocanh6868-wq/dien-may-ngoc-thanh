@@ -13,7 +13,8 @@ export const FALLBACK_CATALOG: CatalogBundle = {
     zaloPhone: '0912894260',
     openingHours: '07:30 - 21:00 (Tất cả các ngày trong tuần)',
     facebookUrl: '',
-    mapsQuery: 'Thôn Hồng Thuận, Xã Giao Hoà, Tỉnh Ninh Bình',
+    mapsQuery:
+      'https://www.google.com/maps/place/%C4%90i%E1%BB%87n+m%C3%A1y+Ng%E1%BB%8Dc+Th%C3%A0nh/@20.2650369,106.4884099,17z/data=!3m1!4b1!4m6!3m5!1s0x31360129af906d55:0x3604efd0f853ac12!8m2!3d20.2650369!4d106.4909848!16s%2Fg%2F11v_15b7sm',
     promoTicker:
       'Hàng chính hãng 100% • Giao & lắp đặt miễn phí • Bảo hành 1 đổi 1 • Trả góp 0% lãi suất',
   },
