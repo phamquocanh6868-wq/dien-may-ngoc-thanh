@@ -1,4 +1,5 @@
 import type { CatalogBundle } from '@/types/catalog';
+import { KIOTVIET_PRODUCTS } from '@/data/kiotvietProducts';
 
 export const FALLBACK_CATALOG: CatalogBundle = {
   source: 'fallback',
@@ -436,9 +437,9 @@ export const FALLBACK_CATALOG: CatalogBundle = {
       category: 'tu-lanh',
       brand: 'Toshiba',
       listPrice: 13990000,
-      salePrice: 9980000,
+      salePrice: 10900000,
       isReferencePrice: false,
-      discountLabel: 'Giảm ngay 28,6%',
+      discountLabel: 'Giảm 22% • Tiết kiệm 3,09 triệu',
       warranty: 'Bảo hành chính hãng • Hỗ trợ tận tâm',
       installment0: true,
       gifts: 'Giao hàng nhanh chóng • Giá ưu đãi cuối tuần Thứ 7 & Chủ Nhật',
@@ -1195,9 +1196,10 @@ export const FALLBACK_CATALOG: CatalogBundle = {
       name: 'Máy làm mát Daikiosan DM103 (Thùng 72 Lít)',
       category: 'gia-dung',
       brand: 'Daikiosan',
-      salePrice: 5000000,
+      listPrice: 5000000,
+      salePrice: 3190000,
       isReferencePrice: false,
-      discountLabel: 'Giá công bố chính hãng',
+      discountLabel: 'Giảm 36% • Tiết kiệm 1,81 triệu',
       warranty: 'Bảo hành chính hãng Daikiosan',
       installment0: true,
       gifts: 'Diệt khuẩn Ag+ • Cảm biến mực nước tự ngắt bơm',
@@ -1253,9 +1255,10 @@ export const FALLBACK_CATALOG: CatalogBundle = {
       name: 'Máy làm mát tháp Daikiosan DM105 (ION + Remote)',
       category: 'gia-dung',
       brand: 'Daikiosan',
-      salePrice: 7700000,
+      listPrice: 7700000,
+      salePrice: 4900000,
       isReferencePrice: false,
-      discountLabel: 'Giá công bố chính hãng',
+      discountLabel: 'Giảm 36% • Tiết kiệm 2,8 triệu',
       warranty: 'Bảo hành chính hãng Daikiosan',
       installment0: true,
       gifts: 'Điều khiển từ xa • Chức năng ION lọc khí + Hẹn giờ 24h',
@@ -1471,6 +1474,7 @@ export const FALLBACK_CATALOG: CatalogBundle = {
       powerSpec: '110W – 160W',
       dimensionNote: 'Chừa thoáng mặt sau để lấy gió làm mát tấm Cooling Pad',
     },
+    ...KIOTVIET_PRODUCTS,
   ],
   posters: [
     {

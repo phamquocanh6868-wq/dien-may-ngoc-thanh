@@ -273,6 +273,14 @@ function ComparePageContent() {
                       <img
                         src={item.imageUrl}
                         alt={item.name}
+                        referrerPolicy="no-referrer"
+                        onError={(e) => {
+                          const el = e.currentTarget;
+                          if (!el.dataset.fb) {
+                            el.dataset.fb = '1';
+                            el.src = '/images/storefront.jpg';
+                          }
+                        }}
                         className="w-full h-full object-contain"
                       />
                     </Link>
@@ -315,19 +323,28 @@ function ComparePageContent() {
                   <option value="">
                     {item ? 'Đổi sang sản phẩm khác...' : '-- Chọn một sản phẩm --'}
                   </option>
-                  {catalog.products
-                    .filter((p) => p.active)
-                    .map((opt) => (
-                      <option
-                        key={opt.id}
-                        value={opt.id}
-                        disabled={
-                          compareIds.includes(opt.id) && opt.id !== item?.id
-                        }
-                      >
-                        {opt.name} ({opt.brand})
-                      </option>
-                    ))}
+                  {CATEGORY_META.map((cat) => {
+                    const catOpts = catalog.products.filter(
+                      (p) => p.active && p.category === cat.id,
+                    );
+                    if (catOpts.length === 0) return null;
+                    return (
+                      <optgroup key={cat.id} label={cat.label}>
+                        {catOpts.map((opt) => (
+                          <option
+                            key={opt.id}
+                            value={opt.id}
+                            disabled={
+                              compareIds.includes(opt.id) &&
+                              opt.id !== item?.id
+                            }
+                          >
+                            {opt.name} ({opt.brand})
+                          </option>
+                        ))}
+                      </optgroup>
+                    );
+                  })}
                 </select>
               </div>
             </div>

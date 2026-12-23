@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { BadgePercent, CheckCircle2, MessageCircle } from 'lucide-react';
 import { ScrollReveal } from '@/components/ScrollReveal';
 import { useStore } from '@/context/StoreContext';
+import { CATEGORY_META } from '@/types/catalog';
 import {
   buildInstallmentInquiryText,
   calculateInstallment,
@@ -137,12 +138,22 @@ export function InstallmentEstimator() {
                   onChange={(e) => setSelectedProductId(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl bg-blue-50/70 border border-blue-200 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0A4DA2]"
                 >
-                  {pricedProducts.map((item) => (
-                    <option key={item.id} value={item.id}>
-                      {item.name} — {formatVnd(item.salePrice ?? 0)}
-                      {item.isReferencePrice ? ' (Tham khảo)' : ''}
-                    </option>
-                  ))}
+                  {CATEGORY_META.map((cat) => {
+                    const groupItems = pricedProducts.filter(
+                      (p) => p.category === cat.id,
+                    );
+                    if (groupItems.length === 0) return null;
+                    return (
+                      <optgroup key={cat.id} label={cat.label}>
+                        {groupItems.map((item) => (
+                          <option key={item.id} value={item.id}>
+                            {item.name} — {formatVnd(item.salePrice ?? 0)}
+                            {item.isReferencePrice ? ' (Tham khảo)' : ''}
+                          </option>
+                        ))}
+                      </optgroup>
+                    );
+                  })}
                   <option value="custom">
                     Tự chọn mức ngân sách dự kiến ({formatVnd(customAmount)})
                   </option>

@@ -39,6 +39,7 @@ const VALID_CATEGORIES = new Set<CategoryId>(CATEGORY_META.map((c) => c.id));
 
 const DEFAULT_DIAGRAM_BY_CATEGORY: Record<CategoryId, DiagramType> = {
   tivi: 'tv',
+  'am-thanh': 'appliance',
   'tu-lanh': 'fridge',
   'may-giat': 'washer',
   'dieu-hoa': 'ac',
@@ -46,6 +47,20 @@ const DEFAULT_DIAGRAM_BY_CATEGORY: Record<CategoryId, DiagramType> = {
   'bep-hut-mui': 'cooktop',
   'ghe-massage': 'massage',
   'gia-dung': 'appliance',
+  'phu-kien': 'appliance',
+};
+
+const DEFAULT_CATEGORY_IMAGE: Record<CategoryId, string> = {
+  tivi: '/images/products/samsung-tv-55.jpg',
+  'am-thanh': '/images/products/am-thanh-karaoke.jpg',
+  'tu-lanh': '/images/products/tu-lanh-2-canh.jpg',
+  'may-giat': '/images/products/may-giat-cua-truoc.jpg',
+  'dieu-hoa': '/images/products/dieu-hoa-inverter.jpg',
+  'may-loc-nuoc': '/images/products/mutosi-11-loi.jpg',
+  'bep-hut-mui': '/images/products/bep-tu-hut-mui.jpg',
+  'ghe-massage': '/images/products/daikiosan-ghe-massage.jpg',
+  'gia-dung': '/images/products/gia-dung-bep.jpg',
+  'phu-kien': '/images/products/camera-ket-phu-kien.jpg',
 };
 
 const DEFAULT_SPECS_BY_CATEGORY: Record<
@@ -114,6 +129,20 @@ const DEFAULT_SPECS_BY_CATEGORY: Record<
     capacityOrSize: 'Tiêu chuẩn gia đình',
     powerSpec: '700W – 1800W',
   },
+  'am-thanh': {
+    dimensionsCm: { width: 44, height: 22, depth: 35 },
+    clearanceCm: { top: 15, sides: 10, back: 10 },
+    weightKg: 10,
+    capacityOrSize: 'Âm thanh Karaoke',
+    powerSpec: 'Âm thanh sống động',
+  },
+  'phu-kien': {
+    dimensionsCm: { width: 22, height: 15, depth: 12 },
+    clearanceCm: { top: 10, sides: 5, back: 5 },
+    weightKg: 1.5,
+    capacityOrSize: 'Chính hãng Ngọc Thành',
+    powerSpec: 'Phụ kiện chuẩn hãng',
+  },
 };
 
 const VALID_HOUSEHOLD_SIZES = new Set<HouseholdSize>(['2-3', '4-5', '6+']);
@@ -140,23 +169,29 @@ function toHouseholdSize(
   return fallback;
 }
 
-export function resolveImageUrl(rawUrl: string): string {
-  const trimmed = rawUrl.trim();
-  if (!trimmed) return '/images/storefront.jpg';
+export function resolveImageUrl(rawUrl: string, category?: CategoryId): string {
+  const firstEntry =
+    rawUrl
+      .split(',')
+      .map((part) => part.trim())
+      .find((part) => part.length > 0) ?? '';
+  if (!firstEntry) {
+    return category ? DEFAULT_CATEGORY_IMAGE[category] : '/images/storefront.jpg';
+  }
 
-  const driveFileMatch = trimmed.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
+  const driveFileMatch = firstEntry.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
   if (driveFileMatch?.[1]) {
     return `https://lh3.googleusercontent.com/d/${driveFileMatch[1]}`;
   }
 
-  const driveOpenMatch = trimmed.match(
+  const driveOpenMatch = firstEntry.match(
     /drive\.google\.com\/(?:open|uc)\?(?:.*&)?id=([^&]+)/i,
   );
   if (driveOpenMatch?.[1]) {
     return `https://lh3.googleusercontent.com/d/${driveOpenMatch[1]}`;
   }
 
-  return trimmed;
+  return firstEntry;
 }
 
 function toStringValue(val: unknown): string {
@@ -317,7 +352,7 @@ export function mapProductsFromRows(rows: SheetRow[]): Product[] {
         installment0: toBooleanValue(row.installment_0, false),
         gifts: toStringValue(row.gifts) || undefined,
         highlights,
-        imageUrl: resolveImageUrl(toStringValue(row.image_url)),
+        imageUrl: resolveImageUrl(toStringValue(row.image_url), rawCat),
         featured: toBooleanValue(row.featured, false),
         active,
         sortOrder: toNumberValue(row.sort_order) ?? idx + 1,

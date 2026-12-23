@@ -10,8 +10,10 @@ import {
   GitCompareArrows,
   Home,
   LayoutGrid,
+  ShieldCheck,
   SlidersHorizontal,
   Snowflake,
+  Speaker,
   Tv,
   WashingMachine,
   Wind,
@@ -27,6 +29,7 @@ import { CATEGORY_META, type CategoryId } from '@/types/catalog';
 
 const CATEGORY_ICONS: Record<CategoryId, typeof Tv> = {
   tivi: Tv,
+  'am-thanh': Speaker,
   'tu-lanh': Snowflake,
   'may-giat': WashingMachine,
   'dieu-hoa': Wind,
@@ -34,6 +37,7 @@ const CATEGORY_ICONS: Record<CategoryId, typeof Tv> = {
   'bep-hut-mui': Flame,
   'ghe-massage': Armchair,
   'gia-dung': Home,
+  'phu-kien': ShieldCheck,
 };
 
 const COMPARE_PRESETS = [

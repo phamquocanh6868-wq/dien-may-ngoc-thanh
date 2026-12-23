@@ -8,9 +8,9 @@ export const SHEET_CONFIG = {
     posters: 'Posters',
     storeInfo: 'StoreInfo',
   },
-  cacheKey: 'dmnt_sheet_catalog_v5',
+  cacheKey: 'dmnt_sheet_catalog_v6',
   cacheTtlMs: 5 * 60 * 1000,
-  requestTimeoutMs: 6500,
+  requestTimeoutMs: 15000,
 } as const;
 
 export function getGoogleSheetEditUrl(

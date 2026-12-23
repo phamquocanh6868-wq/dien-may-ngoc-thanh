@@ -1,12 +1,14 @@
 export type CategoryId =
   | 'tivi'
+  | 'am-thanh'
   | 'tu-lanh'
   | 'may-giat'
   | 'dieu-hoa'
   | 'may-loc-nuoc'
   | 'bep-hut-mui'
   | 'ghe-massage'
-  | 'gia-dung';
+  | 'gia-dung'
+  | 'phu-kien';
 
 export type DiagramType =
   | 'tv'
@@ -23,7 +25,7 @@ export type DiagramType =
   | 'appliance';
 
 export type HouseholdSize = '2-3' | '4-5' | '6+';
-export type WasherType = 'long-ngang' | 'long-dung' | 'giat-say';
+export type WasherType = 'long-ngang' | 'long-dung' | 'giat-say' | 'may-say';
 export type PurifierInstallType = 'tu-dung' | 'de-ban' | 'am-tu' | 'bo-loi';
 export type PurifierTech = 'ro-tieu-chuan' | 'hydrogen-ion-kiem' | 'loi-thay-the';
 
@@ -50,58 +52,72 @@ export interface CategoryMeta {
 export const CATEGORY_META: CategoryMeta[] = [
   {
     id: 'tivi',
-    label: 'Smart Tivi 4K',
+    label: 'Smart Tivi 4K & Đầu thu',
     shortLabel: 'Tivi',
-    description: 'Samsung, LG, Sony, Toshiba, Panasonic',
+    description: 'Samsung, LG, Sony, Toshiba, Hisense, TCL',
+    group: 'dien-tu',
+  },
+  {
+    id: 'am-thanh',
+    label: 'Âm thanh & Karaoke',
+    shortLabel: 'Âm thanh',
+    description: 'Loa kéo, loa full, vang số, đẩy công suất, micro',
     group: 'dien-tu',
   },
   {
     id: 'tu-lanh',
-    label: 'Tủ lạnh Inverter',
-    shortLabel: 'Tủ lạnh',
-    description: 'Side By Side Toshiba 461L, 4 cánh, 2 cánh',
+    label: 'Tủ lạnh, Tủ đông & Tủ mát',
+    shortLabel: 'Tủ lạnh - Đông',
+    description: 'Toshiba, Panasonic, LG, Samsung, Sanaky, Hòa Phát',
     group: 'dien-lanh',
   },
   {
     id: 'may-giat',
-    label: 'Máy giặt & Giặt sấy',
-    shortLabel: 'Máy giặt',
-    description: 'Lồng ngang Toshiba, Hisense, Samsung, LG',
+    label: 'Máy giặt & Máy sấy',
+    shortLabel: 'Máy giặt - Sấy',
+    description: 'Lồng ngang, lồng đứng, giặt sấy & máy sấy quần áo',
     group: 'dien-lanh',
   },
   {
     id: 'dieu-hoa',
     label: 'Điều hòa Inverter',
     shortLabel: 'Điều hòa',
-    description: 'Panasonic, Daikin, Midea, Casper 9–12k BTU',
+    description: 'Panasonic, Daikin, Midea, Casper, Funiki, Hisense',
     group: 'dien-lanh',
   },
   {
     id: 'may-loc-nuoc',
     label: 'Máy lọc nước & Lõi lọc',
     shortLabel: 'Máy lọc nước',
-    description: 'Mutosi Nóng-Nguội-Lạnh, Kangaroo, Daikiosan',
+    description: 'Mutosi, Kangaroo, Daikiosan, Karofi, A.O. Smith',
     group: 'gia-dung',
   },
   {
     id: 'bep-hut-mui',
-    label: 'Bếp từ - Máy hút mùi',
+    label: 'Bếp từ, Bếp gas, Lò & Hút mùi',
     shortLabel: 'Bếp & Hút mùi',
-    description: 'Sunhouse, Daikiosan cảm ứng, kính cong',
+    description: 'Sunhouse, Kocher, Spelier, BlueStone, Mutosi',
     group: 'gia-dung',
   },
   {
     id: 'ghe-massage',
-    label: 'Ghế massage toàn thân',
+    label: 'Ghế massage & Máy chạy bộ',
     shortLabel: 'Ghế massage',
-    description: 'Daikiosan Zero Gravity, BH 5 năm',
+    description: 'Daikiosan, Fujikima toàn thân & máy chạy bộ',
     group: 'gia-dung',
   },
   {
     id: 'gia-dung',
-    label: 'Thiết bị gia dụng',
+    label: 'Gia dụng, Nồi, Quạt & Bình nóng lạnh',
     shortLabel: 'Gia dụng',
-    description: 'Máy làm mát Daikiosan DM104/205/208, bếp, lò...',
+    description: 'Máy làm mát, nồi cơm, chảo, bình nóng lạnh, hút ẩm...',
+    group: 'gia-dung',
+  },
+  {
+    id: 'phu-kien',
+    label: 'Camera, Két bạc & Phụ kiện',
+    shortLabel: 'Camera & Phụ kiện',
+    description: 'Camera WiFi, két vân tay, ổn áp, chân giá & dây cáp',
     group: 'gia-dung',
   },
 ];

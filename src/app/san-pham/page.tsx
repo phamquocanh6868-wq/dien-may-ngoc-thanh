@@ -38,10 +38,12 @@ const GROUP_OPTIONS: Array<{
   label: string;
 }> = [
   { id: 'all', label: 'Tất cả nhóm' },
-  { id: 'dien-tu', label: 'Điện tử (Tivi)' },
+  { id: 'dien-tu', label: 'Điện tử & Âm thanh (Tivi, Loa, Karaoke)' },
   { id: 'dien-lanh', label: 'Điện lạnh (Tủ lạnh, Máy giặt, Điều hòa)' },
-  { id: 'gia-dung', label: 'Máy lọc nước, Bếp, Ghế & Gia dụng' },
+  { id: 'gia-dung', label: 'Lọc nước, Bếp, Ghế, Gia dụng & Phụ kiện' },
 ];
+
+const ITEMS_PER_PAGE = 24;
 
 const PRICE_RANGE_OPTIONS: Array<{ id: PriceRangeBand; label: string }> = [
   { id: 'all', label: 'Tất cả mức giá' },
@@ -62,6 +64,7 @@ const WASHER_TYPE_OPTIONS: Array<{ id: WasherType | 'all'; label: string }> = [
   { id: 'long-ngang', label: 'Lồng ngang' },
   { id: 'long-dung', label: 'Lồng đứng' },
   { id: 'giat-say', label: 'Giặt sấy 2in1' },
+  { id: 'may-say', label: 'Máy / Tủ sấy' },
 ];
 
 const WASHER_KG_OPTIONS: Array<{ id: WasherCapacityBand; label: string }> = [
@@ -121,6 +124,25 @@ function FilterCatalogContent() {
   >('all');
   const [purifierTech, setPurifierTech] = useState<PurifierTech | 'all'>('all');
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+  const [visibleCount, setVisibleCount] = useState<number>(ITEMS_PER_PAGE);
+
+  useEffect(() => {
+    setVisibleCount(ITEMS_PER_PAGE);
+  }, [
+    selectedGroup,
+    selectedCategory,
+    selectedBrand,
+    searchQuery,
+    pricedOnly,
+    installmentOnly,
+    sortBy,
+    priceRange,
+    householdSize,
+    washerType,
+    washerCapacityBand,
+    purifierInstallType,
+    purifierTech,
+  ]);
 
   const resetSubCategoryFilters = () => {
     setWasherType('all');
@@ -736,9 +758,13 @@ function FilterCatalogContent() {
         </aside>
 
         <div className="lg:col-span-9">
-          <div className="flex items-center justify-between mb-4 text-sm font-semibold text-slate-600">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4 text-sm font-semibold text-slate-600">
             <span>
-              Tìm thấy{' '}
+              Hiển thị{' '}
+              <strong className="text-[#0A4DA2] tabular-nums">
+                {Math.min(visibleCount, filteredProducts.length)}
+              </strong>{' '}
+              /{' '}
               <strong className="text-[#0A4DA2] tabular-nums">
                 {filteredProducts.length}
               </strong>{' '}
@@ -756,16 +782,44 @@ function FilterCatalogContent() {
           </div>
 
           {filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
-              {filteredProducts.map((product, idx) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  revealDirection={idx % 2 === 0 ? 'left' : 'right'}
-                  revealDelayMs={(idx % 2) * 60}
-                />
-              ))}
-            </div>
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                {filteredProducts.slice(0, visibleCount).map((product, idx) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    revealDirection={idx % 2 === 0 ? 'left' : 'right'}
+                    revealDelayMs={(idx % 2) * 60}
+                  />
+                ))}
+              </div>
+
+              {visibleCount < filteredProducts.length && (
+                <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((c) => c + ITEMS_PER_PAGE)}
+                    className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-[#0A4DA2] hover:bg-[#083C82] text-white text-sm font-extrabold shadow-md cursor-pointer transition-colors"
+                  >
+                    Xem thêm{' '}
+                    {Math.min(
+                      ITEMS_PER_PAGE,
+                      filteredProducts.length - visibleCount,
+                    )}{' '}
+                    sản phẩm (còn {filteredProducts.length - visibleCount})
+                  </button>
+                  {filteredProducts.length - visibleCount <= 96 && (
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount(filteredProducts.length)}
+                      className="w-full sm:w-auto px-5 py-3 rounded-2xl bg-blue-50 hover:bg-blue-100 text-[#0A4DA2] border border-blue-200 text-sm font-bold cursor-pointer transition-colors"
+                    >
+                      Hiển thị tất cả ({filteredProducts.length})
+                    </button>
+                  )}
+                </div>
+              )}
+            </>
           ) : (
             <div className="p-10 rounded-3xl bg-white border border-dashed border-blue-200 text-center">
               <p className="text-base font-bold text-slate-800">

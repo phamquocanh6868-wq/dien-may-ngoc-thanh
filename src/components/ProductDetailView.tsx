@@ -119,6 +119,14 @@ export function ProductDetailView({ productId }: { productId: string }) {
             <img
               src={product.imageUrl}
               alt={product.name}
+              referrerPolicy="no-referrer"
+              onError={(e) => {
+                const el = e.currentTarget;
+                if (!el.dataset.fb) {
+                  el.dataset.fb = '1';
+                  el.src = '/images/storefront.jpg';
+                }
+              }}
               className="w-full h-full object-contain"
             />
             {product.discountLabel && (

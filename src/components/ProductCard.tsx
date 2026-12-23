@@ -59,8 +59,13 @@ export function ProductCard({
         <img
           src={product.imageUrl}
           alt={product.name}
+          referrerPolicy="no-referrer"
           onError={(e) => {
-            e.currentTarget.src = '/images/storefront.jpg';
+            const el = e.currentTarget;
+            if (!el.dataset.fb) {
+              el.dataset.fb = '1';
+              el.src = '/images/storefront.jpg';
+            }
           }}
           className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
         />

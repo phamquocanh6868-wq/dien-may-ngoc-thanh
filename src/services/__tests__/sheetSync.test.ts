@@ -28,6 +28,15 @@ describe('sheetSync', () => {
     expect(resolveImageUrl('/images/products/samsung-tv-55.jpg')).toBe(
       '/images/products/samsung-tv-55.jpg',
     );
+    expect(resolveImageUrl('   ')).toBe('/images/storefront.jpg');
+    expect(resolveImageUrl('', 'am-thanh')).toBe(
+      '/images/products/am-thanh-karaoke.jpg',
+    );
+    expect(
+      resolveImageUrl(
+        'https://cdn-images.kiotviet.vn/a/1.jpg,https://cdn-images.kiotviet.vn/a/2.jpg',
+      ),
+    ).toBe('https://cdn-images.kiotviet.vn/a/1.jpg');
   });
 
   it('parses gviz JSON when headers are in cols[].label including expanded washer/purifier columns', () => {

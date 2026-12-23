@@ -98,7 +98,9 @@ describe('formatters, space-fit & catalogFilter', () => {
     }
 
     const brands = getAvailableBrands(FALLBACK_CATALOG.products, 'tivi');
-    expect(brands).toEqual(['Samsung', 'LG', 'Sony']);
+    expect(brands).toEqual(
+      expect.arrayContaining(['Samsung', 'LG', 'Sony', 'Toshiba', 'TCL', 'Hisense']),
+    );
   });
 
   it('filters expanded Washer and Water Purifier specs, price ranges, and household sizes', () => {
@@ -110,7 +112,9 @@ describe('formatters, space-fit & catalogFilter', () => {
       installmentOnly: false,
       washerType: 'giat-say',
     });
-    expect(washersGiatSay.map((p) => p.id)).toEqual(['mg-giat-say-2in1']);
+    expect(washersGiatSay.map((p) => p.id)).toEqual(
+      expect.arrayContaining(['mg-giat-say-2in1', 'kv-sp004902', 'kv-sp004878']),
+    );
 
     const largeWashers = filterProducts(FALLBACK_CATALOG.products, {
       category: 'may-giat',
@@ -120,7 +124,8 @@ describe('formatters, space-fit & catalogFilter', () => {
       installmentOnly: false,
       washerCapacityBand: 'over-11',
     });
-    expect(largeWashers.map((p) => p.id)).toEqual(['mg-gia-dinh-lon-13kg']);
+    expect(largeWashers.map((p) => p.id)).toContain('mg-gia-dinh-lon-13kg');
+    expect(largeWashers.every((p) => (p.washerCapacityKg ?? 0) > 11)).toBe(true);
 
     const underSinkPurifiers = filterProducts(FALLBACK_CATALOG.products, {
       category: 'may-loc-nuoc',
@@ -130,7 +135,10 @@ describe('formatters, space-fit & catalogFilter', () => {
       installmentOnly: false,
       purifierInstallType: 'am-tu',
     });
-    expect(underSinkPurifiers.map((p) => p.id)).toEqual(['mln-am-tu-de-gam']);
+    expect(underSinkPurifiers.map((p) => p.id)).toContain('mln-am-tu-de-gam');
+    expect(
+      underSinkPurifiers.every((p) => p.purifierInstallType === 'am-tu'),
+    ).toBe(true);
 
     const hydrogenPurifiers = filterProducts(FALLBACK_CATALOG.products, {
       category: 'may-loc-nuoc',
@@ -140,7 +148,12 @@ describe('formatters, space-fit & catalogFilter', () => {
       installmentOnly: false,
       purifierTech: 'hydrogen-ion-kiem',
     });
-    expect(hydrogenPurifiers.map((p) => p.id)).toEqual(['mln-hydrogen-ion-kiem']);
+    expect(hydrogenPurifiers.map((p) => p.id)).toContain(
+      'mln-hydrogen-ion-kiem',
+    );
+    expect(
+      hydrogenPurifiers.every((p) => p.purifierTech === 'hydrogen-ion-kiem'),
+    ).toBe(true);
 
     const under5M = filterProducts(FALLBACK_CATALOG.products, {
       category: 'may-loc-nuoc',
@@ -161,15 +174,40 @@ describe('formatters, space-fit & catalogFilter', () => {
       installmentOnly: false,
       householdSize: '6+',
     });
-    expect(family6Plus.map((p) => p.id)).toEqual([
-      'mln-hydrogen-ion-kiem',
-      'mg-gia-dinh-lon-13kg',
-    ]);
+    expect(family6Plus.map((p) => p.id)).toEqual(
+      expect.arrayContaining([
+        'mln-hydrogen-ion-kiem',
+        'mg-gia-dinh-lon-13kg',
+      ]),
+    );
+    expect(family6Plus.every((p) => p.householdSize === '6+')).toBe(true);
   });
 
   it('includes newly added promo products with accurate pricing and cooler specs', () => {
-    expect(FALLBACK_CATALOG.products).toHaveLength(46);
+    expect(FALLBACK_CATALOG.products).toHaveLength(1086);
     expect(FALLBACK_CATALOG.posters).toHaveLength(20);
+
+    const dm103 = FALLBACK_CATALOG.products.find(
+      (p) => p.id === 'gd-daikiosan-dm103',
+    );
+    expect(dm103?.salePrice).toBe(3190000);
+    expect(dm103?.listPrice).toBe(5000000);
+
+    const dm105 = FALLBACK_CATALOG.products.find(
+      (p) => p.id === 'gd-daikiosan-dm105',
+    );
+    expect(dm105?.salePrice).toBe(4900000);
+
+    const toshiba461 = FALLBACK_CATALOG.products.find(
+      (p) => p.id === 'tl-toshiba-sbs-461',
+    );
+    expect(toshiba461?.salePrice).toBe(10900000);
+
+    const panasonicWasher = FALLBACK_CATALOG.products.find(
+      (p) => p.id === 'kv-sp046245',
+    );
+    expect(panasonicWasher?.salePrice).toBe(5970000);
+    expect(panasonicWasher?.brand).toBe('Panasonic');
 
     const dm208 = FALLBACK_CATALOG.products.find(
       (p) => p.id === 'gd-daikiosan-dm208',
